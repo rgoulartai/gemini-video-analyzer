@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Video Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Gemini Video Analyzer</h1>
+            <p class="subtitle">AI-powered video analysis using Google Gemini API</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Video Input</h2>
+
+                <div class="input-method-selector">
+                    <button class="method-btn active" data-method="upload">
+                        📁 Upload Video
+                    </button>
+                    <button class="method-btn" data-method="youtube">
+                        ▶️ YouTube URL
+                    </button>
+                </div>
+
+                <div id="upload-section" class="input-section active">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="videoFile" accept="video/*" class="file-input">
+                        <label for="videoFile" class="file-label">
+                            <span class="file-icon">📹</span>
+                            <span class="file-text">Choose a video file (max 20MB)</span>
+                        </label>
+                        <div id="file-name" class="file-name"></div>
+                    </div>
+                    <p class="help-text">Supported formats: MP4, AVI, MOV, WebM, and more</p>
+                </div>
+
+                <div id="youtube-section" class="input-section">
+                    <input type="url"
+                           id="youtubeUrl"
+                           placeholder="https://www.youtube.com/watch?v=..."
+                           class="text-input">
+                    <p class="help-text">Paste a public YouTube video URL</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Analysis Options</h2>
+
+                <div class="form-group">
+                    <label for="analysisType">Analysis Type</label>
+                    <select id="analysisType" class="select-input">
+                        <option value="custom">Custom Prompt</option>
+                        <option value="summarize">Summarize Video</option>
+                        <option value="quiz">Create Quiz from Video</option>
+                        <option value="detailed">Detailed Event Analysis</option>
+                        <option value="timestamp">Timestamp-Specific Questions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customPrompt">Your Prompt</label>
+                    <textarea id="customPrompt"
+                              class="textarea-input"
+                              rows="4"
+                              placeholder="Enter your analysis prompt here...">Summarize this video. Then create a quiz with an answer key based on the information in this video.</textarea>
+                </div>
+
+                <div class="advanced-options">
+                    <button class="toggle-advanced" id="toggleAdvanced">
+                        ⚙️ Advanced Options
+                        <span class="arrow">▼</span>
+                    </button>
+
+                    <div id="advancedPanel" class="advanced-panel">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startTime">Start Time (e.g., 10s, 1m30s)</label>
+                                <input type="text" id="startTime" class="text-input" placeholder="0s">
+                            </div>
+                            <div class="form-group">
+                                <label for="endTime">End Time (e.g., 60s, 2m)</label>
+                                <input type="text" id="endTime" class="text-input" placeholder="">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fps">Frame Rate (frames per second)</label>
+                            <input type="number" id="fps" class="text-input" placeholder="1" min="0.1" max="30" step="0.1">
+                            <p class="help-text">Default is 1 FPS. Use lower for long videos, higher for fast-action analysis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="analyzeBtn" class="analyze-btn">
+                    <span class="btn-text">Analyze Video</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </div>
+
+            <div id="resultsCard" class="card results-card" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                        📋 Copy
+                    </button>
+                </div>
+                <div id="results" class="results-content"></div>
+            </div>
+
+            <div id="errorCard" class="card error-card" style="display: none;">
+                <h2>⚠️ Error</h2>
+                <div id="error" class="error-content"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="features">
+                <div class="feature">
+                    <h3>🎯 Smart Analysis</h3>
+                    <p>Extract insights, summaries, and detailed descriptions</p>
+                </div>
+                <div class="feature">
+                    <h3>⏱️ Timestamp Support</h3>
+                    <p>Ask questions about specific moments in videos</p>
+                </div>
+                <div class="feature">
+                    <h3>✂️ Video Clipping</h3>
+                    <p>Analyze specific segments with custom time ranges</p>
+                </div>
+            </div>
+            <p class="credit">
+                Powered by <strong>Google Gemini 2.0 Flash</strong>
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
